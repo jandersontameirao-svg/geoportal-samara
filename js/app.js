@@ -3,14 +3,18 @@
 
   var SITES = (window.SITES || []);
 
+  /* Classificação oficial (Sâmara): 3 categorias. */
+  var CATEGORIES = ["Recadastrado", "Não identificado", "Não acessado"];
   var STATUS_COLORS = {
-    "Recadastrado": "#6fae5a",
-    "Concluído": "#3f8fd0",
-    "Pendente": "#d9a52f",
-    "Em andamento": "#b06fd0"
+    "Recadastrado": "#6fae5a",     // verde — sítio recadastrado em campo
+    "Não identificado": "#c9524b", // vermelho — não localizado/identificado
+    "Não acessado": "#d9a52f"      // âmbar — não foi possível acessar
   };
-  var DEFAULT_COLOR = "#9aa7a0";
+  var SEM_CAT = "Sem categoria";
+  var DEFAULT_COLOR = "#9aa7a0";   // cinza — status antigo ainda não reclassificado
   function colorFor(s) { return STATUS_COLORS[s] || DEFAULT_COLOR; }
+  // Agrupa qualquer status fora das 3 categorias em "Sem categoria"
+  function bucketOf(s) { return STATUS_COLORS[s] ? s : SEM_CAT; }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
@@ -36,7 +40,7 @@
 
   /* ---------- Mapa ---------- */
   var map, cluster, allMarkers = [];
-  var hiddenStatus = {}, tipoFilter = "", searchText = "";
+  var hiddenCat = {}, tipoFilter = "", searchText = "";
 
   function initMap() {
     map = L.map("map", { zoomControl: true, attributionControl: true }).setView([-20.5, -54.8], 6);
@@ -85,6 +89,7 @@
   }
 
   function popupHtml(s) {
+    var cat = bucketOf(s.status);
     var color = colorFor(s.status);
     var photo = s.foto
       ? '<img class="photo" src="img/fotos/' + esc(s.foto) + '" alt="Foto do sítio" ' +
@@ -101,8 +106,8 @@
       '<div class="site-pop">' + photo +
       "<h3>" + esc(s.nome || "Sem nome") + "</h3>" +
       '<div class="body">' +
-      '<div class="row"><span class="k">Status</span><span class="v">' +
-        '<span class="badge" style="background:' + color + '">' + esc(s.status || "—") + "</span></span></div>" +
+      '<div class="row"><span class="k">Classificação</span><span class="v">' +
+        '<span class="badge" style="background:' + color + '">' + esc(cat) + "</span></span></div>" +
       row("Tipologia", s.tipo) +
       row("Cultura material", s.cultura) +
       row("Código SICG", s.codigo || "Não atribuído") +
@@ -115,7 +120,7 @@
     var shown = 0, q = searchText.trim().toLowerCase();
     allMarkers.forEach(function (m) {
       var s = m.site;
-      if (hiddenStatus[s.status]) return;
+      if (hiddenCat[bucketOf(s.status)]) return;
       if (tipoFilter && s.tipo !== tipoFilter) return;
       if (q && String(s.nome).toLowerCase().indexOf(q) < 0 &&
                String(s.codigo).toLowerCase().indexOf(q) < 0) return;
@@ -125,19 +130,23 @@
   }
 
   function buildLegend() {
+    // Conta por categoria (status fora das 3 categorias vira "Sem categoria")
     var counts = {};
-    SITES.forEach(function (s) { counts[s.status] = (counts[s.status] || 0) + 1; });
-    var order = ["Recadastrado", "Concluído", "Em andamento", "Pendente"];
-    Object.keys(counts).forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+    SITES.forEach(function (s) {
+      var b = bucketOf(s.status); counts[b] = (counts[b] || 0) + 1;
+    });
+    var order = CATEGORIES.slice();
+    if (counts[SEM_CAT]) order.push(SEM_CAT);
     var ul = document.getElementById("legend"); ul.innerHTML = "";
-    order.forEach(function (st) {
-      if (!counts[st]) return;
+    order.forEach(function (cat) {
+      if (!counts[cat]) return;
       var li = document.createElement("li");
-      li.innerHTML = '<span class="dot" style="background:' + colorFor(st) + '"></span>' +
-        "<span>" + esc(st) + '</span><span class="count">' + counts[st] + "</span>";
+      var cor = cat === SEM_CAT ? DEFAULT_COLOR : colorFor(cat);
+      li.innerHTML = '<span class="dot" style="background:' + cor + '"></span>' +
+        "<span>" + esc(cat) + '</span><span class="count">' + counts[cat] + "</span>";
       li.addEventListener("click", function () {
-        hiddenStatus[st] = !hiddenStatus[st];
-        li.classList.toggle("off", !!hiddenStatus[st]);
+        hiddenCat[cat] = !hiddenCat[cat];
+        li.classList.toggle("off", !!hiddenCat[cat]);
         applyFilters();
       });
       ul.appendChild(li);

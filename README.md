@@ -91,10 +91,12 @@ py -X utf8 scripts/gerar_sites.py
 - **115 sítios** no total; **107 têm coordenadas** e aparecem no mapa.
 - **8 sítios estão SEM coordenadas** (não plotados): `Aquidauana-01 / MS-AQ-01`, `MS-PA-01`,
   `Córrego Laranjeira 1 (LR1)`, `Maria Coelho`, `MS-CP-47`, `MS -CP -056`, `Pedra de Jatobá`, `MS -CP -057`.
-- **Classificação ainda em definição.** A planilha traz a coluna **Status** com 4 valores
-  (Recadastrado 49, Pendente 54, Concluído 11, Em andamento 1). A arqueóloga (Sâmara) havia
-  descrito **3 categorias** (Recadastrado / Não identificado / Não acessado). **Confirmar com ela
-  qual classificação vale** antes de fechar as cores/legenda.
+- **Classificação DEFINIDA (Sâmara, 14/12):** são **3 categorias** — **Recadastrado /
+  Não identificado / Não acessado**. A simbologia, a legenda e o popup já usam essas 3.
+  A planilha enviada em 14/12 ainda traz a coluna **Status** antiga de 4 valores
+  (Recadastrado 49, Pendente 54, Concluído 11, Em andamento 1); os 66 sítios que não são
+  "Recadastrado" aparecem em **cinza ("Sem categoria")** até a **planilha atualizada** (prometida
+  para o dia seguinte) trazer a categoria correta por sítio na coluna `status`.
 - Os valores de **Tipo de sítio** e **Cultura material** vêm com grafias inconsistentes na planilha
   (ex.: "Céu Aberto" vs "A céu aberto"). Pode valer padronizar.
 
@@ -114,17 +116,18 @@ py -X utf8 scripts/gerar_sites.py
 Em `js/app.js`, no topo:
 
 ```js
+var CATEGORIES = ["Recadastrado", "Não identificado", "Não acessado"];
 var STATUS_COLORS = {
-  "Recadastrado": "#6fae5a",
-  "Concluído":    "#3f8fd0",
-  "Pendente":     "#d9a52f",
-  "Em andamento": "#b06fd0"
+  "Recadastrado":     "#6fae5a",  // verde
+  "Não identificado": "#c9524b",  // vermelho
+  "Não acessado":     "#d9a52f"   // âmbar
 };
 ```
 
-A legenda e os marcadores são gerados a partir disso. Para trocar a classificação
-(ex.: adotar as 3 categorias da Sâmara), basta mudar o valor de `status` em `data/sites.js`
-e ajustar este objeto. Nada mais precisa mudar.
+A legenda e os marcadores são gerados a partir disso. Qualquer valor de `status` em
+`data/sites.js` fora dessas 3 categorias é agrupado como **"Sem categoria"** (cinza).
+Quando a planilha atualizada chegar com a categoria por sítio, basta regerar `data/sites.js`
+(`py -X utf8 scripts/gerar_sites.py`) — nada mais precisa mudar no código.
 
 ---
 
@@ -160,8 +163,9 @@ seu-dominio.com.br {
 
 ## 9. O que ainda falta
 
-- [ ] Confirmar a classificação definitiva (Status da planilha vs 3 categorias da Sâmara)
-- [ ] Coordenadas dos 8 sítios faltantes
+- [x] Classificação definitiva: **3 categorias** (Recadastrado / Não identificado / Não acessado) — simbologia já aplicada
+- [ ] Receber a planilha atualizada com a categoria por sítio e regerar `data/sites.js`
+- [ ] Coordenadas dos 8 sítios faltantes (Sâmara citou 7; na planilha de 14/12 são 8)
 - [ ] Fotos dos sítios
 - [ ] (Opcional) Padronizar grafias de "Tipo de sítio" / "Cultura material"
 - [ ] (Opcional) Limite oficial de MS / municípios (IBGE) como camada de contorno

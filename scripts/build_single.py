@@ -62,7 +62,7 @@ html = """<!DOCTYPE html>
       <button id="panel-close" aria-label="Fechar painel">×</button>
       <h2 class="overlay-title">Explore o mapa<br/>e descubra</h2>
       <div class="panel-block">
-        <span class="panel-label">Status — clique para filtrar</span>
+        <span class="panel-label">Classificação — clique para filtrar</span>
         <ul id="legend"></ul>
       </div>
       <div class="panel-block">
