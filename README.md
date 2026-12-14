@@ -149,30 +149,49 @@ Quando a planilha atualizada chegar com a categoria por sítio, basta regerar `d
 ## 8. Deploy na VPS
 
 O site é estático. A VPS (sigpa) roda apps Node via **PM2** atrás de um proxy reverso
-(nginx) que já atende `geoportal.sigpa.com.br`. Por isso o deploy é feito como os outros
-apps: um servidor estático mínimo (`server.js`, zero dependências) rodando no PM2.
+(nginx). Já existe um app PM2 chamado `geoportal` que é **de outro projeto** — não mexer nele.
+Este site entra como um **processo novo e separado**: nome `geoportal-arqueo`, porta própria,
+e um bloco de proxy novo para `geoportal.sigpa.com.br`. Serve via `server.js` (zero dependências).
 
 ### Primeira vez
 ```bash
-# 1. Descubra a pasta e a PORTA do app geoportal já existente:
-pm2 describe geoportal        # veja "exec cwd" (pasta) e a PORT que o nginx espera
+# 1. Escolha uma pasta e uma PORTA LIVRE (confira o que já está em uso):
+ss -tlnp | grep -E ':30|:80|:443|:8'    # veja portas ocupadas e escolha uma livre (ex.: 3019)
 
-# 2. Leve o código (branch main!) para a pasta do app:
-cd <pasta-do-app-geoportal>
-git clone -b main https://github.com/jandersontameirao-svg/geoportal-samara .
-#   (se a pasta já tiver o app antigo: git init / git remote add + git pull, ou troque o conteúdo)
+# 2. Clone o código (branch main!):
+git clone -b main https://github.com/jandersontameirao-svg/geoportal-samara /var/www/geoportal-arqueo
+cd /var/www/geoportal-arqueo
 
-# 3. Rode no PM2 na MESMA porta que o nginx usa para este subdomínio:
-PORT=<porta> pm2 restart geoportal --update-env || PORT=<porta> pm2 start server.js --name geoportal
+# 3. Suba no PM2 com nome e porta próprios:
+PORT=<porta-livre> pm2 start server.js --name geoportal-arqueo
 pm2 save
+
+# 4. Adicione um server block no nginx para geoportal.sigpa.com.br -> 127.0.0.1:<porta>
+#    (veja o exemplo abaixo), teste e recarregue:
+nginx -t && systemctl reload nginx
+#    HTTPS (se usa certbot como os outros sites):
+certbot --nginx -d geoportal.sigpa.com.br
 ```
-Depois abra **https://geoportal.sigpa.com.br**.
+
+Exemplo de server block nginx (`/etc/nginx/sites-available/geoportal-arqueo`, com symlink em `sites-enabled/`):
+```nginx
+server {
+    listen 80;
+    server_name geoportal.sigpa.com.br;
+    location / {
+        proxy_pass http://127.0.0.1:<porta>;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
 
 ### Atualizações (planilha/fotos novas)
 ```bash
-cd <pasta-do-app-geoportal> && bash deploy.sh
+cd /var/www/geoportal-arqueo && bash deploy.sh
 ```
-`deploy.sh` faz `git pull` + `pm2 restart geoportal`.
+`deploy.sh` faz `git pull` + `pm2 restart geoportal-arqueo`.
 
 ### Alternativa (VPS limpa, sem PM2/nginx)
 Servir a pasta direto com Caddy (HTTPS automático): um bloco

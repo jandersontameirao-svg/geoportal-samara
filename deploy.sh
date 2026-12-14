@@ -4,11 +4,14 @@
 set -e
 cd "$(dirname "$0")"
 
+# Nome do processo PM2 deste site (distinto do app "geoportal" de outro projeto)
+APP="${APP:-geoportal-arqueo}"
+
 echo "==> git pull (branch main)"
 git pull --ff-only origin main
 
-echo "==> reiniciando PM2 (geoportal)"
-pm2 restart geoportal --update-env
+echo "==> reiniciando PM2 ($APP)"
+pm2 restart "$APP" --update-env
 
 echo "==> pronto. Status:"
-pm2 describe geoportal | grep -E "status|script path|exec cwd" || true
+pm2 describe "$APP" | grep -E "status|script path|exec cwd" || true
