@@ -1,0 +1,1 @@
+Coloque aqui as fotos dos sitios. Nomeie cada arquivo com o codigo SICG ou nome do sitio e preencha o campo 'foto' em data/sites.js.

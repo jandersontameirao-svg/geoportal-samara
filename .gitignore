@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+
+# Temporários / sistema
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Export intermediário (regenerável por scripts/gerar_sites.py)
+sites_export.json
