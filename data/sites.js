@@ -89,7 +89,7 @@ window.SITES = [
   "utm_n": 7749006,
   "lat": -20.35259,
   "lon": -55.75088,
-  "foto": ""
+  "foto": "ms-ma-040.jpg"
  },
  {
   "nome": "MS-PA-01",
@@ -154,7 +154,7 @@ window.SITES = [
   "utm_n": 7736768,
   "lat": -20.450746,
   "lon": -54.576038,
-  "foto": ""
+  "foto": "corrego-do-prosa-1.png"
  },
  {
   "nome": "MS-MA-081",
@@ -726,7 +726,7 @@ window.SITES = [
   "utm_n": 7872909,
   "lat": -19.236223,
   "lon": -57.644963,
-  "foto": ""
+  "foto": "sitio-lajedo.jpg"
  },
  {
   "nome": "Pedra de Jatobá",
@@ -1389,7 +1389,7 @@ window.SITES = [
   "utm_n": 7712256,
   "lat": -20.665918,
   "lon": -53.82891,
-  "foto": ""
+  "foto": "ribas-do-rio-pardo-03.jpg"
  },
  {
   "nome": "Ribas do Rio Pardo-04 (RB4) MS-RP-05",
@@ -1415,7 +1415,7 @@ window.SITES = [
   "utm_n": 7711666,
   "lat": -20.6688,
   "lon": -53.974104,
-  "foto": ""
+  "foto": "ribas-do-rio-pardo-02.jpg"
  },
  {
   "nome": "Ribas do Rio Pardo-01 (RB1) MS-RP-01",
@@ -1467,7 +1467,7 @@ window.SITES = [
   "utm_n": 7722949,
   "lat": -20.581503,
   "lon": -55.048172,
-  "foto": ""
+  "foto": "corrego-barreiro-i.jpg"
  },
  {
   "nome": "Ribeirão Varadouro 3",

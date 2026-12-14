@@ -105,9 +105,15 @@ py -X utf8 scripts/gerar_sites.py
 ## 5. Fotos dos sítios
 
 1. Coloque os arquivos de imagem em `img/fotos/` (ex.: `img/fotos/MS-CP-28.jpg`).
-2. No `data/sites.js`, preencha o campo `"foto"` do sítio com o nome do arquivo (ex.: `"foto": "MS-CP-28.jpg"`).
+   Use nomes **sem espaço nem acento** (ex.: `corrego-barreiro-i.jpg`), por causa do deploy.
+2. No `data/sites.js`, preencha o campo `"foto"` do sítio com o nome do arquivo (ex.: `"foto": "corrego-barreiro-i.jpg"`).
 3. O popup mostra a foto automaticamente; se o campo estiver vazio ou o arquivo não existir,
    exibe "SEM FOTO CADASTRADA".
+
+> **Já cadastradas (6 fotos enviadas pela Sâmara em 14/12):** Córrego Barreiro I, Córrego do Prosa 1,
+> Sítio Lajedo (MS-CP-03), MS-MA-040, Ribas do Rio Pardo-02 e Ribas do Rio Pardo-03.
+> O `scripts/gerar_sites.py` **preserva o campo `foto`** ao regerar (casa por código SICG ou nome),
+> então atualizar a planilha não apaga as fotos já associadas.
 
 ---
 
@@ -166,7 +172,7 @@ seu-dominio.com.br {
 - [x] Classificação definitiva: **3 categorias** (Recadastrado / Não identificado / Não acessado) — simbologia já aplicada
 - [ ] Receber a planilha atualizada com a categoria por sítio e regerar `data/sites.js`
 - [ ] Coordenadas dos 8 sítios faltantes (Sâmara citou 7; na planilha de 14/12 são 8)
-- [ ] Fotos dos sítios
+- [x] Fotos dos sítios: 6 cadastradas (14/12); demais sítios provavelmente ficarão sem foto
 - [ ] (Opcional) Padronizar grafias de "Tipo de sítio" / "Cultura material"
 - [ ] (Opcional) Limite oficial de MS / municípios (IBGE) como camada de contorno
 - [ ] Registrar domínio e publicar na VPS

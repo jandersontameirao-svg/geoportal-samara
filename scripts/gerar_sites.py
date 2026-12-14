@@ -31,21 +31,39 @@ linhas = list(ws.iter_rows(values_only=True))[1:]  # pula cabeçalho
 def s(v):
     return "" if v is None else str(v).strip()
 
+# Preserva as fotos já associadas: lê o sites.js anterior (se existir) e monta
+# mapas codigo->foto e nome->foto, para não zerar o campo ao regerar.
+fotos_por_codigo, fotos_por_nome = {}, {}
+if os.path.exists(SAIDA):
+    try:
+        txt = io.open(SAIDA, encoding="utf-8").read()
+        arr = json.loads(txt[txt.index("["): txt.rindex("]") + 1])
+        for it in arr:
+            if it.get("foto"):
+                if it.get("codigo"):
+                    fotos_por_codigo[it["codigo"]] = it["foto"]
+                if it.get("nome"):
+                    fotos_por_nome[it["nome"]] = it["foto"]
+    except Exception as e:
+        print("Aviso: não consegui ler fotos do sites.js anterior:", e)
+
 out = []
 for r in linhas:
     if not any(c is not None for c in r):
         continue
     nome, cod, status, tipo, cultura, zona, ue, un, lat, lon = r[:10]
+    codigo = "" if s(cod) in ("", "—", "-") else s(cod)
+    foto = fotos_por_codigo.get(codigo) or fotos_por_nome.get(s(nome)) or ""
     out.append({
         "nome": s(nome),
-        "codigo": "" if s(cod) in ("", "—", "-") else s(cod),
+        "codigo": codigo,
         "status": s(status),
         "tipo": s(tipo),
         "cultura": s(cultura),
         "zona": s(zona),
         "utm_e": ue, "utm_n": un,
         "lat": lat, "lon": lon,
-        "foto": "",
+        "foto": foto,
     })
 
 with io.open(SAIDA, "w", encoding="utf-8") as f:
