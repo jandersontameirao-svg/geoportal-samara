@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geoportal Arqueológico — Mato Grosso do Sul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <style>
+:root{
+  --ink:#1c2a2f;
+  --cream:#f4efe6;
+  --sand:#e8dfce;
+  --green:#7a9b6b;
+  --green-d:#5f7e52;
+  --gold:#c9a227;
+  --panel:rgba(22,33,37,.90);
+  --panel-line:rgba(244,239,230,.14);
+  --text:#f4efe6;
+  --muted:#b9c2bd;
+
+  /* cores por status */
+  --c-recad:#6fae5a;
+  --c-concl:#3f8fd0;
+  --c-pend:#d9a52f;
+  --c-andam:#b06fd0;
+  --c-outro:#9aa7a0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Barlow",system-ui,Arial,sans-serif;color:var(--text);
+  background:var(--ink);overflow:hidden}
+.hidden{display:none !important}
+
+/* ============ TELA DE ABERTURA ============ */
+#hero{
+  position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:24px;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, rgba(122,155,107,.22), transparent 60%),
+    radial-gradient(900px 600px at 80% 110%, rgba(201,162,39,.10), transparent 60%),
+    linear-gradient(160deg,#16242a 0%,#1c2a2f 45%,#11191d 100%);
+  animation:fade .8s ease both;
+}
+.hero-topo{
+  position:absolute;inset:0;opacity:.14;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1400' height='900' viewBox='0 0 1400 900'><g fill='none' stroke='%23f4efe6' stroke-width='1.1'><path d='M-50 180 Q300 120 650 200 T1450 180'/><path d='M-50 260 Q320 190 680 280 T1450 250'/><path d='M-50 350 Q300 280 700 370 T1450 340'/><path d='M-50 450 Q340 380 720 470 T1450 440'/><path d='M-50 560 Q320 480 700 580 T1450 560'/><path d='M-50 680 Q340 600 720 700 T1450 680'/><path d='M-50 800 Q320 720 700 820 T1450 800'/></g></svg>");
+  background-size:cover;background-position:center;
+}
+.hero-inner{position:relative;max-width:640px}
+.hero-kicker{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:500}
+.hero-title{
+  font-family:"Cormorant Garamond",serif;font-weight:600;line-height:.98;
+  font-size:clamp(46px,9vw,86px);margin:0;letter-spacing:1px;
+}
+.hero-title span{color:var(--green);font-style:italic;font-weight:500}
+.hero-rule{width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--sand),transparent);margin:26px auto 16px}
+.hero-sub{font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:6px;text-transform:uppercase;
+  color:var(--cream);margin:0 0 22px;font-weight:500}
+.hero-text{max-width:500px;margin:0 auto 34px;color:var(--muted);font-size:16px;line-height:1.7;font-weight:300}
+.hero-btn{
+  background:var(--green);color:#10140e;border:none;padding:15px 46px;border-radius:40px;
+  font-family:"Barlow";font-weight:600;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 10px 30px rgba(122,155,107,.3);
+}
+.hero-btn:hover{background:var(--green-d);transform:translateY(-2px);box-shadow:0 14px 36px rgba(122,155,107,.4)}
+.hero-foot{position:absolute;bottom:22px;color:var(--muted);font-size:12px;letter-spacing:1px;opacity:.75}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ============ APLICAÇÃO ============ */
+#app{position:fixed;inset:0;animation:fade .6s ease both}
+#map{position:absolute;inset:0;background:#0b141a}
+
+/* barra superior */
+#topbar{
+  position:absolute;top:0;left:0;right:0;z-index:1000;height:64px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 18px;gap:16px;
+  background:linear-gradient(180deg,rgba(15,24,27,.92),rgba(15,24,27,.55) 70%,transparent);
+  backdrop-filter:blur(2px);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:34px;height:34px;border-radius:9px;flex:0 0 34px;
+  background:conic-gradient(from 210deg,var(--green),var(--gold),var(--green));box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600;letter-spacing:.5px}
+.brand-text small{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.search-wrap{position:relative}
+#search{width:280px;max-width:40vw;padding:10px 14px;border-radius:30px;border:1px solid var(--panel-line);
+  background:rgba(12,20,24,.7);color:var(--text);font-size:14px;outline:none;font-family:"Barlow"}
+#search:focus{border-color:var(--green)}
+.pill{padding:10px 18px;border-radius:30px;border:1px solid var(--panel-line);background:var(--green);color:#10140e;
+  font-weight:600;font-size:13px;letter-spacing:.5px;cursor:pointer;font-family:"Barlow";transition:filter .15s}
+.pill:hover{filter:brightness(1.08)}
+.pill.ghost{background:rgba(12,20,24,.7);color:var(--text)}
+.pill.ghost:hover{border-color:var(--green)}
+.pill.wide{width:100%;margin-top:4px}
+
+/* painel lateral */
+#panel{
+  position:absolute;top:84px;left:18px;z-index:1000;width:300px;max-width:84vw;
+  background:var(--panel);border:1px solid var(--panel-line);border-radius:16px;padding:20px 20px 18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);backdrop-filter:blur(8px);
+  transition:transform .3s ease,opacity .3s ease;
+}
+#panel.closed{transform:translateX(-120%);opacity:0;pointer-events:none}
+#panel-close{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--muted);
+  font-size:22px;cursor:pointer;line-height:1}
+#panel-close:hover{color:var(--text)}
+.overlay-title{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;line-height:1.02;
+  margin:0 0 18px;letter-spacing:.5px}
+.panel-block{padding:14px 0;border-top:1px solid var(--panel-line)}
+.panel-block:first-of-type{border-top:none;padding-top:4px}
+.panel-label{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+#legend{list-style:none;margin:0;padding:0}
+#legend li{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:9px;cursor:pointer;font-size:14px;
+  user-select:none;transition:background .12s}
+#legend li:hover{background:rgba(244,239,230,.07)}
+#legend li.off{opacity:.38}
+#legend .dot{width:14px;height:14px;border-radius:50%;flex:0 0 14px;border:2px solid rgba(255,255,255,.85)}
+#legend .count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+#tipo-filter{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--panel-line);
+  background:rgba(12,20,24,.6);color:var(--text);font-size:14px;outline:none;font-family:"Barlow"}
+#tipo-filter:focus{border-color:var(--green)}
+#stats{font-size:13.5px;color:var(--muted);line-height:1.9}
+#stats b{color:var(--text)}
+.credit{font-size:11px;color:var(--muted);margin:14px 0 0;line-height:1.5;opacity:.8}
+
+/* marcadores customizados */
+.site-marker{display:flex;align-items:center;justify-content:center}
+.site-marker .ring{width:18px;height:18px;border-radius:50%;border:2.5px solid #fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.5);transition:transform .12s}
+.site-marker:hover .ring{transform:scale(1.25)}
+
+/* popup */
+.leaflet-popup-content-wrapper{background:var(--panel);color:var(--text);border-radius:14px;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);backdrop-filter:blur(8px);overflow:hidden}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{border:1px solid var(--panel-line)}
+.leaflet-popup-tip{background:var(--panel)}
+.leaflet-popup-content{margin:0;width:268px !important}
+.leaflet-popup-close-button{color:var(--muted) !important;font-size:20px !important;padding:8px 10px 0 0 !important}
+.site-pop .photo{width:100%;height:158px;object-fit:cover;display:block;background:#0b141a}
+.site-pop .no-photo{height:74px;display:flex;align-items:center;justify-content:center;color:var(--muted);
+  font-size:12px;letter-spacing:1px;background:linear-gradient(135deg,#17262c,#0f1a1f);border-bottom:1px solid var(--panel-line)}
+.site-pop h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:21px;margin:0;
+  padding:12px 16px 10px;line-height:1.1}
+.site-pop .body{padding:4px 16px 12px}
+.site-pop .row{display:flex;gap:10px;font-size:13.5px;margin:7px 0}
+.site-pop .row .k{color:var(--muted);flex:0 0 100px;font-size:12px;letter-spacing:.4px}
+.site-pop .row .v{color:var(--text);font-weight:500}
+.site-pop .badge{display:inline-block;padding:3px 11px;border-radius:20px;font-size:11px;font-weight:700;color:#0d1216}
+.site-coords{font-size:11.5px;color:var(--muted);padding:0 16px 14px;letter-spacing:.3px}
+
+/* cluster custom */
+.marker-cluster-custom{background:rgba(122,155,107,.25);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.marker-cluster-custom div{background:var(--green);color:#10140e;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-family:"Barlow";
+  border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(0,0,0,.4)}
+
+.leaflet-control-attribution{background:rgba(12,20,24,.65) !important;color:var(--muted) !important}
+.leaflet-control-attribution a{color:var(--green) !important}
+
+@media(max-width:720px){
+  #search{width:150px}
+  .brand-text small{display:none}
+  #panel{top:auto;bottom:14px;left:14px;right:14px;width:auto;max-height:46vh;overflow-y:auto}
+  .overlay-title{font-size:24px}
+}
+
+  </style>
+</head>
+<body>
+  <section id="hero">
+    <div class="hero-topo"></div>
+    <div class="hero-inner">
+      <div class="hero-kicker">Patrimônio Arqueológico</div>
+      <h1 class="hero-title">Geoportal<br/><span>Arqueológico</span></h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">Mato Grosso do Sul</p>
+      <p class="hero-text">Embarque em uma jornada pelos sítios arqueológicos mapeados no estado. Explore a localização, o status de recadastramento e as informações de cada sítio em um mapa interativo.</p>
+      <button id="start-btn" class="hero-btn">Iniciar Jornada</button>
+    </div>
+    <div class="hero-foot">115 sítios cadastrados · Levantamento SICG / TAC LT 230kV</div>
+  </section>
+
+  <div id="app" class="hidden">
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div class="brand-text"><strong>Geoportal Arqueológico</strong><small>Mato Grosso do Sul</small></div>
+      </div>
+      <div class="top-actions">
+        <div class="search-wrap"><input type="text" id="search" placeholder="Buscar sítio por nome ou código…" autocomplete="off" /></div>
+        <button id="filter-toggle" class="pill">Filtrar sítios</button>
+        <button id="home-btn" class="pill ghost" title="Voltar à abertura">Início</button>
+      </div>
+    </header>
+    <main id="map"></main>
+    <aside id="panel" class="open">
+      <button id="panel-close" aria-label="Fechar painel">×</button>
+      <h2 class="overlay-title">Explore o mapa<br/>e descubra</h2>
+      <div class="panel-block">
+        <span class="panel-label">Status — clique para filtrar</span>
+        <ul id="legend"></ul>
+      </div>
+      <div class="panel-block">
+        <label class="panel-label" for="tipo-filter">Tipo de sítio</label>
+        <select id="tipo-filter"><option value="">Todos os tipos</option></select>
+      </div>
+      <div class="panel-block" id="stats"></div>
+      <button id="fit-btn" class="pill wide">Enquadrar todos os sítios</button>
+      <p class="credit">Base: Esri World Imagery · Dados: SICG / TAC LT 230kV</p>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script>
+// Gerado a partir de Sitios_TAC_LT230kV_SICG_Status_Cartografia_14_12.xlsx
+window.SITES = [
+ {
+  "nome": "Aquidauana-01 / MS-AQ-01",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Céu Aberto",
+  "cultura": "lito-cerâmico",
+  "zona": "",
+  "utm_e": null,
+  "utm_n": null,
+  "lat": null,
+  "lon": null,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-37",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Abrigo",
+  "cultura": "Arte Rupestre",
+  "zona": "21K",
+  "utm_e": 640446,
+  "utm_n": 7739958,
+  "lat": -20.433611,
+  "lon": -55.65374,
+  "foto": ""
+ },
+ {
+  "nome": "MS-AQ-1 / Santiago de Xerez",
+  "codigo": "",
+  "status": "Concluído",
+  "tipo": "Céu Aberto",
+  "cultura": "Histórico",
+  "zona": "21K",
+  "utm_e": 620714,
+  "utm_n": 7745376,
+  "lat": -20.386022,
+  "lon": -55.843218,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-042",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Céu Aberto",
+  "cultura": "Histórico",
+  "zona": "21K",
+  "utm_e": 492070,
+  "utm_n": 7849668,
+  "lat": -19.44738,
+  "lon": -57.075549,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-037",
+  "codigo": "",
+  "status": "Concluído",
+  "tipo": "Abrigo",
+  "cultura": "Arte Rupestre",
+  "zona": "21K",
+  "utm_e": 640500,
+  "utm_n": 7739997,
+  "lat": -20.433255,
+  "lon": -55.653226,
+  "foto": ""
+ },
+ {
+  "nome": "Aquidauana-02 / MS-AQ-02",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Abrigo",
+  "cultura": "Arte Rupestre",
+  "zona": "21K",
+  "utm_e": 522402,
+  "utm_n": 7824861,
+  "lat": -19.671453,
+  "lon": -56.786283,
+  "foto": ""
+ },
+ {
+  "nome": "MS-AQ-03 -MS-MA-040",
+  "codigo": "MS-5001102-BA-ST-00017",
+  "status": "Recadastrado",
+  "tipo": "Abrigo",
+  "cultura": "Arte Rupestre",
+  "zona": "21K",
+  "utm_e": 630379,
+  "utm_n": 7749006,
+  "lat": -20.35259,
+  "lon": -55.75088,
+  "foto": ""
+ },
+ {
+  "nome": "MS-PA-01",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Céu Aberto",
+  "cultura": "Lítico",
+  "zona": "",
+  "utm_e": null,
+  "utm_n": null,
+  "lat": null,
+  "lon": null,
+  "foto": ""
+ },
+ {
+  "nome": "Córrego Laranjeira 1 (LR1)",
+  "codigo": "",
+  "status": "Concluído",
+  "tipo": "Céu Aberto",
+  "cultura": "N.I.",
+  "zona": "21K",
+  "utm_e": 741063,
+  "utm_n": null,
+  "lat": null,
+  "lon": null,
+  "foto": ""
+ },
+ {
+  "nome": "Córrego Água Ruim 1 (AR1)",
+  "codigo": "",
+  "status": "Concluído",
+  "tipo": "Céu Aberto",
+  "cultura": "N.I.",
+  "zona": "21K",
+  "utm_e": 750091,
+  "utm_n": 7688055,
+  "lat": -20.8909,
+  "lon": -54.595905,
+  "foto": ""
+ },
+ {
+  "nome": "Córrego Cachoeira 1 (CC1)",
+  "codigo": "",
+  "status": "Concluído",
+  "tipo": "Céu Aberto",
+  "cultura": "N.I.",
+  "zona": "21K",
+  "utm_e": 765117,
+  "utm_n": 7720104,
+  "lat": -20.599503,
+  "lon": -54.45641,
+  "foto": ""
+ },
+ {
+  "nome": "Córrego do Prosa 1 (CG3)",
+  "codigo": "MS-5002704-BA-ST-00019",
+  "status": "Recadastrado",
+  "tipo": "Céu Aberto",
+  "cultura": "Litico e cerâmico",
+  "zona": "21K",
+  "utm_e": 752887,
+  "utm_n": 7736768,
+  "lat": -20.450746,
+  "lon": -54.576038,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-081",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "Cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-078",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "Cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-079",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "Cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-080",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "Cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-076",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "Cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-077a/b",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "Cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-063",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "Cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-064",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "Cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-065",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "Cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-060",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "Rio Anhanduí 3 (AN3)",
+  "codigo": "",
+  "status": "Concluído",
+  "tipo": "Céu Aberto",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 737446,
+  "utm_n": 7720798,
+  "lat": -20.596938,
+  "lon": -54.721817,
+  "foto": ""
+ },
+ {
+  "nome": "Rio Anhanduí 4 (AN4)",
+  "codigo": "",
+  "status": "Concluído",
+  "tipo": "Céu Aberto",
+  "cultura": "N.I.",
+  "zona": "21K",
+  "utm_e": 745080,
+  "utm_n": 7724219,
+  "lat": -20.565072,
+  "lon": -54.649092,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-058",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-059",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-056",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-057a/b",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) / Sítio habitação/elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "Córrego Imbirussu 3 (IB3)",
+  "codigo": "",
+  "status": "Concluído",
+  "tipo": "Céu Aberto",
+  "cultura": "lítico",
+  "zona": "21K",
+  "utm_e": 730658,
+  "utm_n": 7725315,
+  "lat": -20.556998,
+  "lon": -54.787496,
+  "foto": ""
+ },
+ {
+  "nome": "Cabeceira Gabiroba 1 (GC1)",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Céu Aberto",
+  "cultura": "lítico",
+  "zona": "21K",
+  "utm_e": 730737,
+  "utm_n": 7729883,
+  "lat": -20.515742,
+  "lon": -54.787332,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-079 (17a/b)",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-080",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-078",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-076",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-065",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-063",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-064",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-061",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-062",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-059",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-060",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-058",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-056",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491777,
+  "utm_n": 7850945,
+  "lat": -19.435838,
+  "lon": -57.078335,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-042",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 492070,
+  "utm_n": 7849668,
+  "lat": -19.44738,
+  "lon": -57.075549,
+  "foto": ""
+ },
+ {
+  "nome": "Maria Coelho",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "A céu aberto",
+  "cultura": "Histórico",
+  "zona": "",
+  "utm_e": null,
+  "utm_n": null,
+  "lat": null,
+  "lon": null,
+  "foto": ""
+ },
+ {
+  "nome": "Nossa Senhora Auxiliadora",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "N.I.",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 439191,
+  "utm_n": 7867133,
+  "lat": -19.288642,
+  "lon": -57.578756,
+  "foto": ""
+ },
+ {
+  "nome": "MS-CP-47",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "A céu aberto",
+  "cultura": "Cerâmico/ histórico",
+  "zona": "",
+  "utm_e": null,
+  "utm_n": null,
+  "lat": null,
+  "lon": null,
+  "foto": ""
+ },
+ {
+  "nome": "MS-CP-01",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Arte Rupestre",
+  "cultura": "Petróglifo",
+  "zona": "21K",
+  "utm_e": 441815,
+  "utm_n": 7881667,
+  "lat": -19.157375,
+  "lon": -57.553343,
+  "foto": ""
+ },
+ {
+  "nome": "MS -CP -056",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "N.I.",
+  "cultura": "cerâmico",
+  "zona": "",
+  "utm_e": null,
+  "utm_n": null,
+  "lat": null,
+  "lon": null,
+  "foto": ""
+ },
+ {
+  "nome": "MS -CP -46",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Arte Rupestre",
+  "cultura": "Petróglifo",
+  "zona": "21K",
+  "utm_e": 440000,
+  "utm_n": 7871700,
+  "lat": -19.247394,
+  "lon": -57.570913,
+  "foto": ""
+ },
+ {
+  "nome": "MS -CP -32",
+  "codigo": "",
+  "status": "Em andamento",
+  "tipo": "",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 456226,
+  "utm_n": 7851223,
+  "lat": -19.432864,
+  "lon": -57.416993,
+  "foto": ""
+ },
+ {
+  "nome": "MS -CP -28",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "N.I.",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 421604,
+  "utm_n": 7892113,
+  "lat": -19.062297,
+  "lon": -57.745117,
+  "foto": ""
+ },
+ {
+  "nome": "MS -CP -13",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "antiga aldeia indígena / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 437014,
+  "utm_n": 7876563,
+  "lat": -19.203357,
+  "lon": -57.599165,
+  "foto": ""
+ },
+ {
+  "nome": "MS -CP -11",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "antiga aldeia indígena / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 439267,
+  "utm_n": 7878115,
+  "lat": -19.1894,
+  "lon": -57.577685,
+  "foto": ""
+ },
+ {
+  "nome": "MS -CP -09",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "antiga aldeia indígena / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 441348,
+  "utm_n": 7878283,
+  "lat": -19.187943,
+  "lon": -57.557887,
+  "foto": ""
+ },
+ {
+  "nome": "MS -CP -03/Sítio Lajedo",
+  "codigo": "MS-5003207-BA-ST-00099",
+  "status": "Recadastrado",
+  "tipo": "lajedo pequeno e estreito com petróglifos",
+  "cultura": "Petróglifo",
+  "zona": "21K",
+  "utm_e": 432213,
+  "utm_n": 7872909,
+  "lat": -19.236223,
+  "lon": -57.644963,
+  "foto": ""
+ },
+ {
+  "nome": "Pedra de Jatobá",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Céu Aberto",
+  "cultura": "Petróglifo",
+  "zona": "",
+  "utm_e": null,
+  "utm_n": null,
+  "lat": null,
+  "lon": null,
+  "foto": ""
+ },
+ {
+  "nome": "MS -CP -057",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "A céu aberto",
+  "cultura": "lito-cerâmico",
+  "zona": "",
+  "utm_e": null,
+  "utm_n": null,
+  "lat": null,
+  "lon": null,
+  "foto": ""
+ },
+ {
+  "nome": "MS -CP -22",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Petróglifo",
+  "cultura": "Arte Rupestre",
+  "zona": "21K",
+  "utm_e": 436848,
+  "utm_n": 7898734,
+  "lat": -19.00299,
+  "lon": -57.600022,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -20",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 490393,
+  "utm_n": 7829155,
+  "lat": -19.632755,
+  "lon": -57.091631,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -21",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 493279,
+  "utm_n": 7828340,
+  "lat": -19.640133,
+  "lon": -57.064109,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -22",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 493914,
+  "utm_n": 7826775,
+  "lat": -19.654276,
+  "lon": -57.058053,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -24",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 493805,
+  "utm_n": 7826504,
+  "lat": -19.656718,
+  "lon": -57.059097,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -14",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 479925,
+  "utm_n": 7833390,
+  "lat": -19.594403,
+  "lon": -57.191422,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -15",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 478906,
+  "utm_n": 7832139,
+  "lat": -19.605693,
+  "lon": -57.201157,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -17",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 489567,
+  "utm_n": 7830762,
+  "lat": -19.618221,
+  "lon": -57.099501,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -19",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 490389,
+  "utm_n": 7829048,
+  "lat": -19.633715,
+  "lon": -57.091665,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -13",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 478123,
+  "utm_n": 7833399,
+  "lat": -19.594301,
+  "lon": -57.208608,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -11",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 477513,
+  "utm_n": 7836157,
+  "lat": -19.569368,
+  "lon": -57.21439,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -10",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 473756,
+  "utm_n": 7834478,
+  "lat": -19.584498,
+  "lon": -57.25024,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -09",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 472752,
+  "utm_n": 7834686,
+  "lat": -19.582607,
+  "lon": -57.259808,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -07",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 477355,
+  "utm_n": 7835135,
+  "lat": -19.578608,
+  "lon": -57.215913,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -05",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 474966,
+  "utm_n": 7836091,
+  "lat": -19.569939,
+  "lon": -57.238677,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -04",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 474971,
+  "utm_n": 7835946,
+  "lat": -19.571245,
+  "lon": -57.238631,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -034",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "N.I.",
+  "zona": "21K",
+  "utm_e": 502182,
+  "utm_n": 7816646,
+  "lat": -19.745817,
+  "lon": -56.979174,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -035",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 503268,
+  "utm_n": 7816244,
+  "lat": -19.749449,
+  "lon": -56.968808,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -036",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "N.I.",
+  "zona": "21K",
+  "utm_e": 504402,
+  "utm_n": 7814119,
+  "lat": -19.76865,
+  "lon": -56.957979,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -031",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 494280,
+  "utm_n": 7827210,
+  "lat": -19.650347,
+  "lon": -57.054559,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -032",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 494794,
+  "utm_n": 7826421,
+  "lat": -19.657474,
+  "lon": -57.049663,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -033",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 502731,
+  "utm_n": 7816744,
+  "lat": -19.744931,
+  "lon": -56.973934,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -029",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 494533,
+  "utm_n": 7826905,
+  "lat": -19.653099,
+  "lon": -57.052148,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -03",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 475485,
+  "utm_n": 7836514,
+  "lat": -19.566121,
+  "lon": -57.233722,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -030",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 494378,
+  "utm_n": 7827685,
+  "lat": -19.646048,
+  "lon": -57.053627,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -026",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 494429,
+  "utm_n": 7826565,
+  "lat": -19.656175,
+  "lon": -57.053142,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -027",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 494474,
+  "utm_n": 7826664,
+  "lat": -19.655281,
+  "lon": -57.052714,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -028",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 494505,
+  "utm_n": 7826753,
+  "lat": -19.654478,
+  "lon": -57.05242,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -023",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 493784,
+  "utm_n": 7826914,
+  "lat": -19.653018,
+  "lon": -57.05929,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -024",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 493805,
+  "utm_n": 7826504,
+  "lat": -19.656718,
+  "lon": -57.059097,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -025",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 494304,
+  "utm_n": 7826659,
+  "lat": -19.655322,
+  "lon": -57.054336,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -020",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 490393,
+  "utm_n": 7829155,
+  "lat": -19.632755,
+  "lon": -57.091631,
+  "foto": ""
+ },
+ {
+  "nome": "MS -MA -021",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 493279,
+  "utm_n": 7828340,
+  "lat": -19.640133,
+  "lon": -57.064109,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-022",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 493914,
+  "utm_n": 7826775,
+  "lat": -19.654276,
+  "lon": -57.058053,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-018",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 491311,
+  "utm_n": 7830468,
+  "lat": -19.620888,
+  "lon": -57.082871,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-019",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 490389,
+  "utm_n": 7829048,
+  "lat": -19.633715,
+  "lon": -57.091665,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-02",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 477624,
+  "utm_n": 7837480,
+  "lat": -19.557416,
+  "lon": -57.213319,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-015",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 478906,
+  "utm_n": 7832139,
+  "lat": -19.605693,
+  "lon": -57.201157,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-016",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 478414,
+  "utm_n": 7832294,
+  "lat": -19.604286,
+  "lon": -57.205847,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-017",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 489567,
+  "utm_n": 7830762,
+  "lat": -19.618221,
+  "lon": -57.099501,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-013",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 478123,
+  "utm_n": 7833399,
+  "lat": -19.594301,
+  "lon": -57.208608,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-014",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 479925,
+  "utm_n": 7833390,
+  "lat": -19.594403,
+  "lon": -57.191422,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-01",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "Aterro / Sítio habitação",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 477337,
+  "utm_n": 7837727,
+  "lat": -19.555184,
+  "lon": -57.216048,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-010",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 473756,
+  "utm_n": 7834478,
+  "lat": -19.584498,
+  "lon": -57.25024,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-011",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 477513,
+  "utm_n": 7836157,
+  "lat": -19.569368,
+  "lon": -57.21439,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-007",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 477355,
+  "utm_n": 7835135,
+  "lat": -19.578608,
+  "lon": -57.215913,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-008",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 476474,
+  "utm_n": 7834768,
+  "lat": -19.581906,
+  "lon": -57.224317,
+  "foto": ""
+ },
+ {
+  "nome": "MS-MA-009",
+  "codigo": "",
+  "status": "Recadastrado",
+  "tipo": "aterro (capão-de-mato) -forma elipsoidal",
+  "cultura": "cerâmico",
+  "zona": "21K",
+  "utm_e": 472752,
+  "utm_n": 7834686,
+  "lat": -19.582607,
+  "lon": -57.259808,
+  "foto": ""
+ },
+ {
+  "nome": "Ribas do Rio Pardo-03 (RB3) MS-RP-04",
+  "codigo": "MS-5007109-BA-ST-00027",
+  "status": "Recadastrado",
+  "tipo": "Céu Aberto",
+  "cultura": "Lítico",
+  "zona": "22K",
+  "utm_e": 205255,
+  "utm_n": 7712256,
+  "lat": -20.665918,
+  "lon": -53.82891,
+  "foto": ""
+ },
+ {
+  "nome": "Ribas do Rio Pardo-04 (RB4) MS-RP-05",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Céu Aberto",
+  "cultura": "Lítico",
+  "zona": "21K",
+  "utm_e": 861480,
+  "utm_n": 7703791,
+  "lat": -20.73058,
+  "lon": -53.529644,
+  "foto": ""
+ },
+ {
+  "nome": "Ribas do Rio Pardo-02 (RB2) MS-RP-02",
+  "codigo": "MS-5007109-BA-ST-00025",
+  "status": "Recadastrado",
+  "tipo": "Céu Aberto",
+  "cultura": "Lítico",
+  "zona": "22K",
+  "utm_e": 190123,
+  "utm_n": 7711666,
+  "lat": -20.6688,
+  "lon": -53.974104,
+  "foto": ""
+ },
+ {
+  "nome": "Ribas do Rio Pardo-01 (RB1) MS-RP-01",
+  "codigo": "",
+  "status": "Concluído",
+  "tipo": "Céu Aberto",
+  "cultura": "Lítico",
+  "zona": "22K",
+  "utm_e": 252476,
+  "utm_n": 7714574,
+  "lat": -20.651829,
+  "lon": -53.375687,
+  "foto": ""
+ },
+ {
+  "nome": "Ribeirão Varadouro I",
+  "codigo": "",
+  "status": "Concluído",
+  "tipo": "Céu Aberto",
+  "cultura": "Lítico",
+  "zona": "21K",
+  "utm_e": 721696,
+  "utm_n": 7721636,
+  "lat": -20.591295,
+  "lon": -54.872955,
+  "foto": ""
+ },
+ {
+  "nome": "Córrego Varjão I",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Céu Aberto",
+  "cultura": "Lítico",
+  "zona": "21K",
+  "utm_e": 723023,
+  "utm_n": 7721442,
+  "lat": -20.59289,
+  "lon": -54.860206,
+  "foto": ""
+ },
+ {
+  "nome": "Córrego Barreiro I",
+  "codigo": "MS-5008008-BA-ST-00008",
+  "status": "Recadastrado",
+  "tipo": "Céu Aberto",
+  "cultura": "lito-cerâmico",
+  "zona": "21K",
+  "utm_e": 703441,
+  "utm_n": 7722949,
+  "lat": -20.581503,
+  "lon": -55.048172,
+  "foto": ""
+ },
+ {
+  "nome": "Ribeirão Varadouro 3",
+  "codigo": "",
+  "status": "Pendente",
+  "tipo": "Céu Aberto",
+  "cultura": "Lítico",
+  "zona": "21K",
+  "utm_e": 714888,
+  "utm_n": 7721787,
+  "lat": -20.590723,
+  "lon": -54.93826,
+  "foto": ""
+ },
+ {
+  "nome": "Terenos-01 (TR1) / MS-VR-01",
+  "codigo": "",
+  "status": "Concluído",
+  "tipo": "Céu Aberto",
+  "cultura": "Lítico",
+  "zona": "21K",
+  "utm_e": 723423,
+  "utm_n": 7721247,
+  "lat": -20.594603,
+  "lon": -54.856345,
+  "foto": ""
+ }
+];
+
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  var SITES = (window.SITES || []);
+
+  var STATUS_COLORS = {
+    "Recadastrado": "#6fae5a",
+    "Concluído": "#3f8fd0",
+    "Pendente": "#d9a52f",
+    "Em andamento": "#b06fd0"
+  };
+  var DEFAULT_COLOR = "#9aa7a0";
+  function colorFor(s) { return STATUS_COLORS[s] || DEFAULT_COLOR; }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  /* ---------- Abertura ---------- */
+  var hero = document.getElementById("hero");
+  var app = document.getElementById("app");
+  var mapReady = false;
+
+  document.getElementById("start-btn").addEventListener("click", function () {
+    hero.classList.add("hidden");
+    app.classList.remove("hidden");
+    if (!mapReady) { initMap(); mapReady = true; }
+    else { setTimeout(function () { map.invalidateSize(); fitAll(); }, 60); }
+  });
+  document.getElementById("home-btn").addEventListener("click", function () {
+    app.classList.add("hidden");
+    hero.classList.remove("hidden");
+  });
+
+  /* ---------- Mapa ---------- */
+  var map, cluster, allMarkers = [];
+  var hiddenStatus = {}, tipoFilter = "", searchText = "";
+
+  function initMap() {
+    map = L.map("map", { zoomControl: true, attributionControl: true }).setView([-20.5, -54.8], 6);
+
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 19, attribution: "Tiles &copy; Esri — Imagery" }
+    ).addTo(map);
+    // rótulos (nomes de cidades, rios, divisas) por cima do satélite
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 19, opacity: 0.9 }
+    ).addTo(map);
+
+    cluster = L.markerClusterGroup({
+      maxClusterRadius: 48,
+      spiderfyOnMaxZoom: true,
+      iconCreateFunction: function (c) {
+        return L.divIcon({
+          html: "<div>" + c.getChildCount() + "</div>",
+          className: "marker-cluster-custom",
+          iconSize: L.point(40, 40)
+        });
+      }
+    });
+    map.addLayer(cluster);
+
+    SITES.forEach(function (s) {
+      if (s.lat == null || s.lon == null) return;
+      var icon = L.divIcon({
+        className: "site-marker",
+        html: '<span class="ring" style="background:' + colorFor(s.status) + '"></span>',
+        iconSize: [18, 18],
+        iconAnchor: [9, 9]
+      });
+      var m = L.marker([s.lat, s.lon], { icon: icon });
+      m.bindPopup(popupHtml(s), { maxWidth: 280, minWidth: 268 });
+      m.site = s;
+      allMarkers.push(m);
+    });
+
+    buildLegend();
+    buildTipoFilter();
+    applyFilters();
+    setTimeout(fitAll, 80);
+  }
+
+  function popupHtml(s) {
+    var color = colorFor(s.status);
+    var photo = s.foto
+      ? '<img class="photo" src="img/fotos/' + esc(s.foto) + '" alt="Foto do sítio" ' +
+        'onerror="this.outerHTML=\'<div class=&quot;no-photo&quot;>SEM FOTO CADASTRADA</div>\'" />'
+      : '<div class="no-photo">SEM FOTO CADASTRADA</div>';
+    function row(k, v) {
+      if (!v) return "";
+      return '<div class="row"><span class="k">' + k + '</span><span class="v">' + esc(v) + "</span></div>";
+    }
+    var coords = (s.lat != null && s.lon != null)
+      ? '<div class="site-coords">' + Number(s.lat).toFixed(5) + ", " + Number(s.lon).toFixed(5) +
+        (s.zona ? "  ·  UTM " + esc(s.zona) : "") + "</div>" : "";
+    return (
+      '<div class="site-pop">' + photo +
+      "<h3>" + esc(s.nome || "Sem nome") + "</h3>" +
+      '<div class="body">' +
+      '<div class="row"><span class="k">Status</span><span class="v">' +
+        '<span class="badge" style="background:' + color + '">' + esc(s.status || "—") + "</span></span></div>" +
+      row("Tipologia", s.tipo) +
+      row("Cultura material", s.cultura) +
+      row("Código SICG", s.codigo || "Não atribuído") +
+      "</div>" + coords + "</div>"
+    );
+  }
+
+  function applyFilters() {
+    cluster.clearLayers();
+    var shown = 0, q = searchText.trim().toLowerCase();
+    allMarkers.forEach(function (m) {
+      var s = m.site;
+      if (hiddenStatus[s.status]) return;
+      if (tipoFilter && s.tipo !== tipoFilter) return;
+      if (q && String(s.nome).toLowerCase().indexOf(q) < 0 &&
+               String(s.codigo).toLowerCase().indexOf(q) < 0) return;
+      cluster.addLayer(m); shown++;
+    });
+    renderStats(shown);
+  }
+
+  function buildLegend() {
+    var counts = {};
+    SITES.forEach(function (s) { counts[s.status] = (counts[s.status] || 0) + 1; });
+    var order = ["Recadastrado", "Concluído", "Em andamento", "Pendente"];
+    Object.keys(counts).forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+    var ul = document.getElementById("legend"); ul.innerHTML = "";
+    order.forEach(function (st) {
+      if (!counts[st]) return;
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="dot" style="background:' + colorFor(st) + '"></span>' +
+        "<span>" + esc(st) + '</span><span class="count">' + counts[st] + "</span>";
+      li.addEventListener("click", function () {
+        hiddenStatus[st] = !hiddenStatus[st];
+        li.classList.toggle("off", !!hiddenStatus[st]);
+        applyFilters();
+      });
+      ul.appendChild(li);
+    });
+  }
+
+  function buildTipoFilter() {
+    var tipos = {};
+    SITES.forEach(function (s) { if (s.tipo) tipos[s.tipo] = true; });
+    var sel = document.getElementById("tipo-filter");
+    Object.keys(tipos).sort().forEach(function (t) {
+      var o = document.createElement("option"); o.value = t; o.textContent = t; sel.appendChild(o);
+    });
+    sel.addEventListener("change", function () { tipoFilter = sel.value; applyFilters(); });
+  }
+
+  function renderStats(shown) {
+    var semCoord = SITES.length - allMarkers.length;
+    document.getElementById("stats").innerHTML =
+      "Total de sítios: <b>" + SITES.length + "</b><br/>" +
+      "Georreferenciados: <b>" + allMarkers.length + "</b><br/>" +
+      "Exibidos no mapa: <b>" + shown + "</b>" +
+      (semCoord ? "<br/>Sem coordenadas: <b>" + semCoord + "</b>" : "");
+  }
+
+  function fitAll() {
+    var layers = cluster.getLayers();
+    if (layers.length) map.fitBounds(L.featureGroup(layers).getBounds().pad(0.08));
+  }
+
+  /* ---------- UI ---------- */
+  document.getElementById("search").addEventListener("input", function (e) {
+    searchText = e.target.value; if (mapReady) applyFilters();
+  });
+  document.getElementById("fit-btn").addEventListener("click", fitAll);
+
+  var panel = document.getElementById("panel");
+  document.getElementById("filter-toggle").addEventListener("click", function () {
+    panel.classList.toggle("closed");
+  });
+  document.getElementById("panel-close").addEventListener("click", function () {
+    panel.classList.add("closed");
+  });
+})();
+
+  </script>
+</body>
+</html>
