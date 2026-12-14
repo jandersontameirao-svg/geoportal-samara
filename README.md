@@ -149,14 +149,23 @@ Quando a planilha atualizada chegar com a categoria por sítio, basta regerar `d
 ## 8. Deploy na VPS
 
 O site é estático. A VPS (sigpa) roda apps Node via **PM2** atrás de um proxy reverso
-(nginx). Já existe um app PM2 chamado `geoportal` que é **de outro projeto** — não mexer nele.
-Este site entra como um **processo novo e separado**: nome `geoportal-arqueo`, porta própria,
-e um bloco de proxy novo para `geoportal.sigpa.com.br`. Serve via `server.js` (zero dependências).
+(nginx). ⚠️ Já existem um app PM2 chamado `geoportal` **e** o subdomínio
+`geoportal.sigpa.com.br` que são **de OUTRO projeto** — não mexer neles.
+Este site usa um **subdomínio NOVO só dele** (ex.: `arqueologia.sigpa.com.br`) e entra como
+processo PM2 separado `geoportal-arqueo`. Serve via `server.js` (zero dependências).
 
-### Primeira vez
+> Troque `SEU-SUBDOMINIO` abaixo pelo subdomínio novo que você criar no DNS.
+
+### Setup em um comando (recomendado)
 ```bash
-# 1. Escolha uma pasta e uma PORTA LIVRE (confira o que já está em uso):
-ss -tlnp | grep -E ':30|:80|:443|:8'    # veja portas ocupadas e escolha uma livre (ex.: 3019)
+DOMAIN=SEU-SUBDOMINIO.sigpa.com.br bash <(curl -fsSL https://raw.githubusercontent.com/jandersontameirao-svg/geoportal-samara/main/scripts/setup_vps.sh)
+certbot --nginx -d SEU-SUBDOMINIO.sigpa.com.br
+```
+
+### Ou manualmente
+```bash
+# 1. PORTA LIVRE (confira o que já está em uso):
+ss -tlnp | grep -E ':30|:80|:443|:8'    # escolha uma livre (ex.: 3100)
 
 # 2. Clone o código (branch main!):
 git clone -b main https://github.com/jandersontameirao-svg/geoportal-samara /var/www/geoportal-arqueo
@@ -166,18 +175,17 @@ cd /var/www/geoportal-arqueo
 PORT=<porta-livre> pm2 start server.js --name geoportal-arqueo
 pm2 save
 
-# 4. Adicione um server block no nginx para geoportal.sigpa.com.br -> 127.0.0.1:<porta>
+# 4. server block nginx para SEU-SUBDOMINIO.sigpa.com.br -> 127.0.0.1:<porta>
 #    (veja o exemplo abaixo), teste e recarregue:
 nginx -t && systemctl reload nginx
-#    HTTPS (se usa certbot como os outros sites):
-certbot --nginx -d geoportal.sigpa.com.br
+certbot --nginx -d SEU-SUBDOMINIO.sigpa.com.br
 ```
 
 Exemplo de server block nginx (`/etc/nginx/sites-available/geoportal-arqueo`, com symlink em `sites-enabled/`):
 ```nginx
 server {
     listen 80;
-    server_name geoportal.sigpa.com.br;
+    server_name SEU-SUBDOMINIO.sigpa.com.br;
     location / {
         proxy_pass http://127.0.0.1:<porta>;
         proxy_set_header Host $host;

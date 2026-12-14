@@ -13,9 +13,17 @@
 set -euo pipefail
 
 APP="${APP:-geoportal-arqueo}"
-DOMAIN="${DOMAIN:-geoportal.sigpa.com.br}"
+DOMAIN="${DOMAIN:-}"
 DIR="${DIR:-/var/www/geoportal-arqueo}"
 REPO="${REPO:-https://github.com/jandersontameirao-svg/geoportal-samara}"
+
+# O domínio é OBRIGATÓRIO e deve ser um subdomínio NOVO deste projeto.
+# NÃO use geoportal.sigpa.com.br — esse é de outro site.
+if [ -z "$DOMAIN" ] || [ "$DOMAIN" = "geoportal.sigpa.com.br" ]; then
+  echo "!! Informe um subdomínio NOVO (geoportal.sigpa.com.br é de outro site):"
+  echo "   DOMAIN=arqueologia.sigpa.com.br bash $0"
+  exit 1
+fi
 
 echo "== Geoportal Arqueológico — setup VPS =="
 echo "   app=$APP  dominio=$DOMAIN  pasta=$DIR"
