@@ -26,11 +26,20 @@ npx serve -l 5500
 
 ---
 
+## 1b. Versão de arquivo único (abrir sem servidor)
+
+`geoportal.html` na raiz é uma versão **autossuficiente** (CSS, dados e JS embutidos). Abre com
+**duplo-clique** em qualquer PC — só precisa de internet para o mapa (Esri) e as libs (CDN).
+Para regenerá-lo após editar os fontes: `py -X utf8 scripts/build_single.py`.
+
+---
+
 ## 2. Estrutura do projeto
 
 ```
 geoportal-samara/
-├── index.html              # Página única: tela de abertura + aplicação do mapa
+├── index.html              # Página única (versão modular): tela de abertura + mapa
+├── geoportal.html          # VERSÃO DE ARQUIVO ÚNICO (gerada por scripts/build_single.py)
 ├── css/
 │   └── style.css           # Todo o visual (tema escuro, serifa, painéis de vidro)
 ├── js/
