@@ -46,9 +46,13 @@ http.createServer(function (req, res) {
         res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
         return res.end("404 — arquivo não encontrado");
       }
+      var ext = path.extname(fp).toLowerCase();
+      // HTML/CSS/JS/dados: sempre revalida (deploy aparece no refresh normal).
+      // Imagens/fontes: cache de 1 dia.
+      var revalidate = [".html", ".css", ".js", ".json", ".geojson"].indexOf(ext) >= 0;
       res.writeHead(200, {
-        "Content-Type": MIME[path.extname(fp).toLowerCase()] || "application/octet-stream",
-        "Cache-Control": "public, max-age=3600"
+        "Content-Type": MIME[ext] || "application/octet-stream",
+        "Cache-Control": revalidate ? "no-cache" : "public, max-age=86400"
       });
       res.end(data);
     });
