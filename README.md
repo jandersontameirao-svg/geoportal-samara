@@ -148,22 +148,38 @@ Quando a planilha atualizada chegar com a categoria por sítio, basta regerar `d
 
 ## 8. Deploy na VPS
 
-É estático, então qualquer servidor web serve. Exemplos:
+O site é estático. A VPS (sigpa) roda apps Node via **PM2** atrás de um proxy reverso
+(nginx) que já atende `geoportal.sigpa.com.br`. Por isso o deploy é feito como os outros
+apps: um servidor estático mínimo (`server.js`, zero dependências) rodando no PM2.
 
-**Nginx** — copie a pasta para `/var/www/geoportal` e aponte um `server { root /var/www/geoportal; }`.
+### Primeira vez
+```bash
+# 1. Descubra a pasta e a PORTA do app geoportal já existente:
+pm2 describe geoportal        # veja "exec cwd" (pasta) e a PORT que o nginx espera
 
-**Caddy (mais simples, HTTPS automático):**
+# 2. Leve o código (branch main!) para a pasta do app:
+cd <pasta-do-app-geoportal>
+git clone -b main https://github.com/jandersontameirao-svg/geoportal-samara .
+#   (se a pasta já tiver o app antigo: git init / git remote add + git pull, ou troque o conteúdo)
+
+# 3. Rode no PM2 na MESMA porta que o nginx usa para este subdomínio:
+PORT=<porta> pm2 restart geoportal --update-env || PORT=<porta> pm2 start server.js --name geoportal
+pm2 save
 ```
-seu-dominio.com.br {
-    root * /var/www/geoportal
-    file_server
-}
+Depois abra **https://geoportal.sigpa.com.br**.
+
+### Atualizações (planilha/fotos novas)
+```bash
+cd <pasta-do-app-geoportal> && bash deploy.sh
 ```
+`deploy.sh` faz `git pull` + `pm2 restart geoportal`.
 
-**Teste rápido na VPS:** `py -m http.server 80` dentro da pasta (só para validar).
+### Alternativa (VPS limpa, sem PM2/nginx)
+Servir a pasta direto com Caddy (HTTPS automático): um bloco
+`geoportal.sigpa.com.br { root * /var/www/geoportal; file_server }` no `/etc/caddy/Caddyfile`.
 
-> Precisa de saída para a internet na VPS/navegador do usuário para baixar os *tiles* do satélite
-> e as libs via CDN. Para uso 100% offline seria preciso baixar libs e tiles localmente (não feito aqui).
+> Precisa de saída para a internet na VPS/navegador para os *tiles* do satélite (Esri) e as
+> libs via CDN. O contorno de MS (`data/ms_uf.js`) é local e funciona offline.
 
 ---
 
