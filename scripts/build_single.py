@@ -12,6 +12,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def ler(p): return io.open(os.path.join(RAIZ, p), encoding="utf-8").read()
 
 css   = ler("css/style.css")
+msuf  = ler("data/ms_uf.js")
 dados = ler("data/sites.js")
 appjs = ler("js/app.js")
 
@@ -77,6 +78,9 @@ html = """<!DOCTYPE html>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script>
+""" + msuf + """
+  </script>
   <script>
 """ + dados + """
   </script>

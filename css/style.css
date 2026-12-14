@@ -10,12 +10,11 @@
   --text:#f4efe6;
   --muted:#b9c2bd;
 
-  /* cores por status */
-  --c-recad:#6fae5a;
-  --c-concl:#3f8fd0;
-  --c-pend:#d9a52f;
-  --c-andam:#b06fd0;
-  --c-outro:#9aa7a0;
+  /* cores por classificação (3 categorias) */
+  --c-recad:#6fae5a;   /* Recadastrado */
+  --c-naoid:#c9524b;   /* Não identificado */
+  --c-naoac:#d9a52f;   /* Não acessado */
+  --c-outro:#9aa7a0;   /* Sem categoria */
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:"Barlow",system-ui,Arial,sans-serif;color:var(--text);
@@ -114,6 +113,9 @@ html,body{margin:0;height:100%;font-family:"Barlow",system-ui,Arial,sans-serif;c
 #tipo-filter:focus{border-color:var(--green)}
 #stats{font-size:13.5px;color:var(--muted);line-height:1.9}
 #stats b{color:var(--text)}
+#semcoord-list{list-style:none;margin:0;padding:0;max-height:120px;overflow-y:auto}
+#semcoord-list li{font-size:12.5px;color:var(--muted);padding:3px 0;border-bottom:1px solid var(--panel-line)}
+#semcoord-list li:last-child{border-bottom:none}
 .credit{font-size:11px;color:var(--muted);margin:14px 0 0;line-height:1.5;opacity:.8}
 
 /* marcadores customizados */

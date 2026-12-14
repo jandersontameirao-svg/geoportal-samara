@@ -55,6 +55,14 @@
       { maxZoom: 19, opacity: 0.9 }
     ).addTo(map);
 
+    // Contorno oficial de Mato Grosso do Sul (IBGE)
+    if (window.MS_UF) {
+      L.geoJSON(window.MS_UF, {
+        interactive: false,
+        style: { color: "#f4efe6", weight: 1.6, opacity: 0.85, fill: false, dashArray: "5 5" }
+      }).addTo(map);
+    }
+
     cluster = L.markerClusterGroup({
       maxClusterRadius: 48,
       spiderfyOnMaxZoom: true,
@@ -84,8 +92,24 @@
 
     buildLegend();
     buildTipoFilter();
+    buildSemCoord();
     applyFilters();
     setTimeout(fitAll, 80);
+  }
+
+  function buildSemCoord() {
+    var sem = SITES.filter(function (s) { return s.lat == null || s.lon == null; });
+    var block = document.getElementById("semcoord-block");
+    if (!block) return;
+    if (!sem.length) { block.classList.add("hidden"); return; }
+    block.classList.remove("hidden");
+    document.getElementById("semcoord-n").textContent = sem.length;
+    var ul = document.getElementById("semcoord-list"); ul.innerHTML = "";
+    sem.forEach(function (s) {
+      var li = document.createElement("li");
+      li.textContent = s.nome || "Sem nome";
+      ul.appendChild(li);
+    });
   }
 
   function popupHtml(s) {
