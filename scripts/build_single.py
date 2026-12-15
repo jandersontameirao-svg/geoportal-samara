@@ -47,10 +47,10 @@ html = """<!DOCTYPE html>
       <p class="hero-sub">Mato Grosso do Sul</p>
       <p class="hero-text">Embarque em uma jornada pelos sítios arqueológicos mapeados no estado. Explore a localização, o status de recadastramento e as informações de cada sítio em um mapa interativo.</p>
       <button id="start-btn" class="hero-btn">Iniciar Jornada</button>
-      <div class="hero-logos">
-        <span class="logo-chip"><img src=\"""" + LOGO_NEO + """\" alt="Neoenergia" /></span>
-        <span class="logo-chip"><img src=\"""" + LOGO_ARQ + """\" alt="Grupo Arqueo" /></span>
-      </div>
+    </div>
+    <div class="hero-logos">
+      <span class="logo-chip"><img src=\"""" + LOGO_NEO + """\" alt="Neoenergia" /></span>
+      <span class="logo-chip"><img src=\"""" + LOGO_ARQ + """\" alt="Grupo Arqueo" /></span>
     </div>
     <div class="hero-foot">115 sítios cadastrados · Levantamento SICG / TAC LT 230kV</div>
   </section>

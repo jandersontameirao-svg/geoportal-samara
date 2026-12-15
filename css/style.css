@@ -52,16 +52,17 @@ html,body{margin:0;height:100%;font-family:"Barlow",system-ui,Arial,sans-serif;c
   cursor:pointer;transition:background .18s,transform .18s;
 }
 .hero-btn:hover{background:var(--accent-d);transform:translateY(-1px)}
-/* logos institucionais */
-.hero-logos{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:40px}
+/* logos institucionais — canto inferior esquerdo */
+.hero-logos{position:absolute;left:30px;bottom:24px;z-index:2;
+  display:flex;align-items:center;gap:18px;margin:0}
 .logo-chip{display:flex;align-items:center;justify-content:center;background:#fbfaf6;
-  border-radius:7px;padding:9px 14px;box-shadow:0 2px 10px rgba(0,0,0,.28)}
-.logo-chip img{height:40px;width:auto;display:block}
+  border-radius:9px;padding:12px 18px;box-shadow:0 3px 14px rgba(0,0,0,.3)}
+.logo-chip img{height:80px;width:auto;display:block}
 .panel-logos{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
 .logo-chip.sm{padding:6px 9px;border-radius:5px;box-shadow:0 1px 5px rgba(0,0,0,.25)}
 .logo-chip.sm img{height:22px}
-.hero-foot{position:absolute;bottom:26px;color:var(--muted);font-size:11.5px;letter-spacing:1.2px;opacity:.7}
-@media(max-width:720px){ .hero-chip img{height:32px} .hero-logos{gap:16px;margin-top:28px} }
+.hero-foot{position:absolute;bottom:30px;right:30px;color:var(--muted);font-size:11.5px;letter-spacing:1.2px;opacity:.7}
+@media(max-width:720px){ .hero-logos{left:16px;bottom:16px;gap:12px} .logo-chip{padding:8px 12px} .logo-chip img{height:50px} .hero-foot{display:none} }
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
 /* ============ APLICAÇÃO ============ */
