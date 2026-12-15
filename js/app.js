@@ -87,11 +87,13 @@
 
     SITES.forEach(function (s) {
       if (s.lat == null || s.lon == null) return;
+      var cor = colorFor(s.status);
       var icon = L.divIcon({
         className: "site-marker",
-        html: '<span class="ring" style="background:' + colorFor(s.status) + '"></span>',
-        iconSize: [18, 18],
-        iconAnchor: [9, 9]
+        html: '<span class="halo" style="background:' + cor + '"></span>' +
+              '<span class="ring" style="background:' + cor + '"></span>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
       });
       var m = L.marker([s.lat, s.lon], { icon: icon });
       m.bindPopup(popupHtml(s), { maxWidth: 280, minWidth: 268 });
@@ -160,6 +162,7 @@
         (s.zona ? "  ·  UTM " + esc(s.zona) : "") + "</div>" : "";
     return (
       '<div class="site-pop">' + photo +
+      '<div class="accent" style="background:' + color + '"></div>' +
       "<h3>" + esc(s.nome || "Sem nome") + "</h3>" +
       '<div class="body">' +
       '<div class="row"><span class="k">Classificação</span><span class="v">' +
