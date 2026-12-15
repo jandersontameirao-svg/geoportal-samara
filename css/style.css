@@ -34,7 +34,10 @@ html,body{margin:0;height:100%;font-family:"Barlow",system-ui,Arial,sans-serif;c
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1400' height='900' viewBox='0 0 1400 900'><g fill='none' stroke='%23ece6d9' stroke-width='1'><path d='M-50 180 Q300 120 650 200 T1450 180'/><path d='M-50 260 Q320 190 680 280 T1450 250'/><path d='M-50 350 Q300 280 700 370 T1450 340'/><path d='M-50 450 Q340 380 720 470 T1450 440'/><path d='M-50 560 Q320 480 700 580 T1450 560'/><path d='M-50 680 Q340 600 720 700 T1450 680'/><path d='M-50 800 Q320 720 700 820 T1450 800'/></g></svg>");
   background-size:cover;background-position:center;
 }
-.hero-inner{position:relative;max-width:620px}
+/* vinheta — profundidade fotográfica, menos cara de template */
+#hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 80% 70% at 50% 40%,transparent 52%,rgba(0,0,0,.42) 100%)}
+.hero-inner{position:relative;z-index:2;max-width:620px}
 .hero-kicker{font-size:12px;letter-spacing:4.5px;text-transform:uppercase;color:var(--accent);
   margin-bottom:22px;font-weight:600}
 .hero-title{
@@ -53,17 +56,19 @@ html,body{margin:0;height:100%;font-family:"Barlow",system-ui,Arial,sans-serif;c
   cursor:pointer;transition:background .18s,transform .18s;
 }
 .hero-btn:hover{background:var(--accent-d);transform:translateY(-1px)}
-/* logos institucionais — canto inferior esquerdo */
-.hero-logos{position:absolute;left:30px;bottom:24px;z-index:2;
-  display:flex;align-items:center;gap:18px;margin:0}
-.logo-chip{display:flex;align-items:center;justify-content:center;background:#fbfaf6;
-  border-radius:9px;padding:12px 18px;box-shadow:0 3px 14px rgba(0,0,0,.3)}
-.logo-chip img{height:80px;width:auto;display:block}
-.panel-logos{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
-.logo-chip.sm{padding:6px 9px;border-radius:5px;box-shadow:0 1px 5px rgba(0,0,0,.25)}
-.logo-chip.sm img{height:22px}
+/* logos institucionais — integradas ao ambiente (sem caixa) */
+.hero-logos{position:absolute;left:36px;bottom:30px;z-index:2;
+  display:flex;align-items:center;gap:22px;margin:0}
+.hero-logos img{display:block;width:auto;filter:drop-shadow(0 2px 7px rgba(0,0,0,.6))}
+.hero-logos .logo-neo{height:46px}
+.hero-logos .logo-arq{height:58px}
+.logo-sep{width:1px;height:42px;background:linear-gradient(transparent,rgba(236,230,217,.3),transparent)}
+.panel-logos{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px;opacity:.9}
+.panel-logos img{display:block;width:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.panel-logos .logo-neo{height:19px}
+.panel-logos .logo-arq{height:25px}
 .hero-foot{position:absolute;bottom:30px;right:30px;color:var(--muted);font-size:11.5px;letter-spacing:1.2px;opacity:.7}
-@media(max-width:720px){ .hero-logos{left:16px;bottom:16px;gap:12px} .logo-chip{padding:8px 12px} .logo-chip img{height:50px} .hero-foot{display:none} }
+@media(max-width:720px){ .hero-logos{left:18px;bottom:18px;gap:16px} .hero-logos .logo-neo{height:32px} .hero-logos .logo-arq{height:40px} .logo-sep{height:30px} .hero-foot{display:none} }
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
 /* ============ APLICAÇÃO ============ */

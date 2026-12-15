@@ -49,8 +49,9 @@ html = """<!DOCTYPE html>
       <button id="start-btn" class="hero-btn">Iniciar Jornada</button>
     </div>
     <div class="hero-logos">
-      <span class="logo-chip"><img src=\"""" + LOGO_NEO + """\" alt="Neoenergia" /></span>
-      <span class="logo-chip"><img src=\"""" + LOGO_ARQ + """\" alt="Grupo Arqueo" /></span>
+      <img class="logo-neo" src=\"""" + LOGO_NEO + """\" alt="Neoenergia" />
+      <span class="logo-sep"></span>
+      <img class="logo-arq" src=\"""" + LOGO_ARQ + """\" alt="Grupo Arqueo" />
     </div>
     <div class="hero-foot">115 sítios cadastrados · Levantamento SICG / TAC LT 230kV</div>
   </section>
@@ -85,7 +86,7 @@ html = """<!DOCTYPE html>
       </div>
       <div class="panel-block" id="stats"></div>
       <button id="fit-btn" class="pill wide">Enquadrar todos os sítios</button>
-      <div class="panel-logos"><span class="logo-chip sm"><img src=\"""" + LOGO_NEO + """\" alt="Neoenergia" /></span><span class="logo-chip sm"><img src=\"""" + LOGO_ARQ + """\" alt="Grupo Arqueo" /></span></div>
+      <div class="panel-logos"><img class="logo-neo" src=\"""" + LOGO_NEO + """\" alt="Neoenergia" /><img class="logo-arq" src=\"""" + LOGO_ARQ + """\" alt="Grupo Arqueo" /></div>
       <p class="credit">Base: Esri World Imagery · Dados: SICG / TAC LT 230kV</p>
     </aside>
   </div>
