@@ -20,6 +20,7 @@ dados = ler("data/sites.js")
 appjs = ler("js/app.js")
 LOGO_NEO = b64("img/logos/neoenergia.png")
 LOGO_ARQ = b64("img/logos/grupo-arqueo.png")
+LOGO_IPHAN = b64("img/logos/iphan.png")
 
 html = """<!DOCTYPE html>
 <html lang="pt-BR">
@@ -52,6 +53,8 @@ html = """<!DOCTYPE html>
       <img class="logo-neo" src=\"""" + LOGO_NEO + """\" alt="Neoenergia" />
       <span class="logo-sep"></span>
       <img class="logo-arq" src=\"""" + LOGO_ARQ + """\" alt="Grupo Arqueo" />
+      <span class="logo-sep"></span>
+      <span class="logo-iphan-plate"><img class="logo-iphan" src=\"""" + LOGO_IPHAN + """\" alt="IPHAN — Ministério da Cultura" /></span>
     </div>
     <div class="hero-foot">115 sítios cadastrados · Levantamento SICG / TAC LT 230kV</div>
   </section>
@@ -87,6 +90,7 @@ html = """<!DOCTYPE html>
       <div class="panel-block" id="stats"></div>
       <button id="fit-btn" class="pill wide">Enquadrar todos os sítios</button>
       <div class="panel-logos"><img class="logo-neo" src=\"""" + LOGO_NEO + """\" alt="Neoenergia" /><img class="logo-arq" src=\"""" + LOGO_ARQ + """\" alt="Grupo Arqueo" /></div>
+      <div class="panel-iphan"><span class="logo-iphan-plate"><img class="logo-iphan" src=\"""" + LOGO_IPHAN + """\" alt="IPHAN — Ministério da Cultura" /></span></div>
       <p class="credit">Base: Esri World Imagery · Dados: SICG / TAC LT 230kV</p>
     </aside>
   </div>
