@@ -70,6 +70,10 @@ html = """<!DOCTYPE html>
         <label class="panel-label" for="tipo-filter">Tipo de sítio</label>
         <select id="tipo-filter"><option value="">Todos os tipos</option></select>
       </div>
+      <div class="panel-block" id="camadas-block">
+        <span class="panel-label">Camadas temáticas — IBGE</span>
+        <ul id="layers"></ul>
+      </div>
       <div class="panel-block" id="stats"></div>
       <button id="fit-btn" class="pill wide">Enquadrar todos os sítios</button>
       <p class="credit">Base: Esri World Imagery · Dados: SICG / TAC LT 230kV</p>

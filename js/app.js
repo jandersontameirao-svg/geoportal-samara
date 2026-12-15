@@ -13,6 +13,15 @@
   var SEM_CAT = "Sem categoria";
   var DEFAULT_COLOR = "#9aa7a0";   // cinza — status antigo ainda não reclassificado
   function colorFor(s) { return STATUS_COLORS[s] || DEFAULT_COLOR; }
+
+  /* Camadas temáticas WMS (IBGE) — pedido IPHAN: hidrografia, geomorfologia, pedologia */
+  var WMS_BASE = "https://geoservicos.ibge.gov.br/geoserver/ows";
+  var THEMES = [
+    { key: "hidro",   label: "Hidrografia",   layer: "CCAR:BC250_2025_hid_trecho_drenagem_l" },
+    { key: "geomorf", label: "Geomorfologia", layer: "CREN:Geomorfologia_area_Brasil" },
+    { key: "pedo",    label: "Pedologia",     layer: "CREN:Pedologia_area_Brasil" }
+  ];
+  var themeLayers = {};
   // Agrupa qualquer status fora das 3 categorias em "Sem categoria"
   function bucketOf(s) { return STATUS_COLORS[s] ? s : SEM_CAT; }
 
@@ -93,8 +102,31 @@
     buildLegend();
     buildTipoFilter();
     buildSemCoord();
+    buildThemes();
     applyFilters();
     setTimeout(fitAll, 80);
+  }
+
+  function buildThemes() {
+    var ul = document.getElementById("layers");
+    if (!ul) return;
+    THEMES.forEach(function (t) {
+      themeLayers[t.key] = L.tileLayer.wms(WMS_BASE, {
+        layers: t.layer, format: "image/png", transparent: true, version: "1.1.1",
+        opacity: 0.6, zIndex: 300, attribution: "Camadas: IBGE"
+      });
+      var legend = WMS_BASE + "?service=WMS&version=1.1.1&request=GetLegendGraphic" +
+        "&format=image/png&layer=" + encodeURIComponent(t.layer);
+      var li = document.createElement("li");
+      li.innerHTML =
+        '<label><input type="checkbox" data-k="' + t.key + '" /> ' + esc(t.label) + "</label>" +
+        '<a class="leg" href="' + legend + '" target="_blank" rel="noopener" title="Abrir a legenda da camada">legenda</a>';
+      li.querySelector("input").addEventListener("change", function (e) {
+        if (e.target.checked) themeLayers[t.key].addTo(map);
+        else map.removeLayer(themeLayers[t.key]);
+      });
+      ul.appendChild(li);
+    });
   }
 
   function buildSemCoord() {
