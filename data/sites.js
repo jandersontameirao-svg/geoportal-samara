@@ -1,4 +1,4 @@
-// Gerado a partir de Sitios_TAC_LT230kV_SICG_Status_Cartografia_14_12.xlsx
+// Gerado a partir de Sitios_TAC_LT230kV_SICG_Status_Cartografia_15_12.xlsx
 window.SITES = [
  {
   "nome": "Aquidauana-01 / MS-AQ-01",
@@ -604,11 +604,11 @@ window.SITES = [
   "status": "Pendente",
   "tipo": "A céu aberto",
   "cultura": "Cerâmico/ histórico",
-  "zona": "",
-  "utm_e": null,
-  "utm_n": null,
-  "lat": null,
-  "lon": null,
+  "zona": "21K",
+  "utm_e": 439398,
+  "utm_n": 7866999,
+  "lat": -19.28985,
+  "lon": -57.576771,
   "foto": ""
  },
  {
@@ -653,7 +653,7 @@ window.SITES = [
  {
   "nome": "MS -CP -32",
   "codigo": "",
-  "status": "Em andamento",
+  "status": "Recadastrado",
   "tipo": "",
   "cultura": "cerâmico",
   "zona": "21K",
@@ -747,11 +747,11 @@ window.SITES = [
   "status": "Pendente",
   "tipo": "A céu aberto",
   "cultura": "lito-cerâmico",
-  "zona": "",
-  "utm_e": null,
-  "utm_n": null,
-  "lat": null,
-  "lon": null,
+  "zona": "21K",
+  "utm_e": 425213,
+  "utm_n": 7874558,
+  "lat": -19.22107,
+  "lon": -57.711498,
   "foto": ""
  },
  {
@@ -770,7 +770,7 @@ window.SITES = [
  {
   "nome": "MS -MA -20",
   "codigo": "",
-  "status": "Recadastrado",
+  "status": "Concluído",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
   "zona": "21K",
@@ -796,7 +796,7 @@ window.SITES = [
  {
   "nome": "MS -MA -22",
   "codigo": "",
-  "status": "Recadastrado",
+  "status": "Concluído",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
   "zona": "21K",
@@ -809,7 +809,7 @@ window.SITES = [
  {
   "nome": "MS -MA -24",
   "codigo": "",
-  "status": "Recadastrado",
+  "status": "Concluído",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
   "zona": "21K",
@@ -822,7 +822,7 @@ window.SITES = [
  {
   "nome": "MS -MA -14",
   "codigo": "",
-  "status": "Recadastrado",
+  "status": "Concluído",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
   "zona": "21K",
@@ -835,7 +835,7 @@ window.SITES = [
  {
   "nome": "MS -MA -15",
   "codigo": "",
-  "status": "Recadastrado",
+  "status": "Concluído",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
   "zona": "21K",
@@ -848,7 +848,7 @@ window.SITES = [
  {
   "nome": "MS -MA -17",
   "codigo": "",
-  "status": "Recadastrado",
+  "status": "Concluído",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
   "zona": "21K",
@@ -861,7 +861,7 @@ window.SITES = [
  {
   "nome": "MS -MA -19",
   "codigo": "",
-  "status": "Recadastrado",
+  "status": "Concluído",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
   "zona": "21K",
@@ -873,7 +873,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -13",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00110",
   "status": "Recadastrado",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
@@ -887,7 +887,7 @@ window.SITES = [
  {
   "nome": "MS -MA -11",
   "codigo": "",
-  "status": "Recadastrado",
+  "status": "Concluído",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
   "zona": "21K",
@@ -899,7 +899,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -10",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00108",
   "status": "Recadastrado",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
@@ -913,7 +913,7 @@ window.SITES = [
  {
   "nome": "MS -MA -09",
   "codigo": "",
-  "status": "Recadastrado",
+  "status": "Concluído",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
   "zona": "21K",
@@ -926,7 +926,7 @@ window.SITES = [
  {
   "nome": "MS -MA -07",
   "codigo": "",
-  "status": "Recadastrado",
+  "status": "Concluído",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
   "zona": "21K",
@@ -938,7 +938,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -05",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00104",
   "status": "Recadastrado",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
@@ -951,7 +951,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -04",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00103",
   "status": "Recadastrado",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
@@ -1003,7 +1003,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -031",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00128",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1016,7 +1016,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -032",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00129",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1042,7 +1042,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -029",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00126",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1055,7 +1055,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -03",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00102",
   "status": "Recadastrado",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
@@ -1068,7 +1068,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -030",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00127",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1081,7 +1081,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -026",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00123",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1094,7 +1094,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -027",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00124",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1107,7 +1107,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -028",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00125",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1120,7 +1120,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -023",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00120",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1133,7 +1133,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -024",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00121",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1146,7 +1146,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -025",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00122",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1159,7 +1159,7 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -020",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00117",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1172,8 +1172,8 @@ window.SITES = [
  },
  {
   "nome": "MS -MA -021",
-  "codigo": "",
-  "status": "Recadastrado",
+  "codigo": "MS-5003207-BA-ST-00118",
+  "status": "Concluído",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
   "zona": "21K",
@@ -1185,7 +1185,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-022",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00119",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1198,7 +1198,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-018",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00115",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1211,7 +1211,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-019",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00116",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1224,7 +1224,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-02",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00101",
   "status": "Recadastrado",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
@@ -1237,7 +1237,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-015",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00112",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1250,7 +1250,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-016",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00113",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1263,7 +1263,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-017",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00114",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1276,7 +1276,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-013",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00110",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1289,7 +1289,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-014",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00111",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1302,7 +1302,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-01",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00100",
   "status": "Recadastrado",
   "tipo": "Aterro / Sítio habitação",
   "cultura": "cerâmico",
@@ -1315,7 +1315,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-010",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00108",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1328,7 +1328,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-011",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00109",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1341,7 +1341,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-007",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00105",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1354,7 +1354,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-008",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00106",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
@@ -1367,7 +1367,7 @@ window.SITES = [
  },
  {
   "nome": "MS-MA-009",
-  "codigo": "",
+  "codigo": "MS-5003207-BA-ST-00107",
   "status": "Recadastrado",
   "tipo": "aterro (capão-de-mato) -forma elipsoidal",
   "cultura": "cerâmico",
