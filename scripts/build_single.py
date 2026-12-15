@@ -6,15 +6,20 @@ Abre com duplo-clique em qualquer PC (precisa de internet para mapa/libs via CDN
 Uso (na raiz do projeto):
     py -X utf8 scripts/build_single.py
 """
-import os, io
+import os, io, base64
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def ler(p): return io.open(os.path.join(RAIZ, p), encoding="utf-8").read()
+def b64(p):
+    with open(os.path.join(RAIZ, p), "rb") as f:
+        return "data:image/png;base64," + base64.b64encode(f.read()).decode("ascii")
 
 css   = ler("css/style.css")
 msuf  = ler("data/ms_uf.js")
 dados = ler("data/sites.js")
 appjs = ler("js/app.js")
+LOGO_NEO = b64("img/logos/neoenergia.png")
+LOGO_ARQ = b64("img/logos/grupo-arqueo.png")
 
 html = """<!DOCTYPE html>
 <html lang="pt-BR">
@@ -42,6 +47,10 @@ html = """<!DOCTYPE html>
       <p class="hero-sub">Mato Grosso do Sul</p>
       <p class="hero-text">Embarque em uma jornada pelos sítios arqueológicos mapeados no estado. Explore a localização, o status de recadastramento e as informações de cada sítio em um mapa interativo.</p>
       <button id="start-btn" class="hero-btn">Iniciar Jornada</button>
+      <div class="hero-logos">
+        <span class="logo-chip"><img src=\"""" + LOGO_NEO + """\" alt="Neoenergia" /></span>
+        <span class="logo-chip"><img src=\"""" + LOGO_ARQ + """\" alt="Grupo Arqueo" /></span>
+      </div>
     </div>
     <div class="hero-foot">115 sítios cadastrados · Levantamento SICG / TAC LT 230kV</div>
   </section>
@@ -76,6 +85,7 @@ html = """<!DOCTYPE html>
       </div>
       <div class="panel-block" id="stats"></div>
       <button id="fit-btn" class="pill wide">Enquadrar todos os sítios</button>
+      <div class="panel-logos"><span class="logo-chip sm"><img src=\"""" + LOGO_NEO + """\" alt="Neoenergia" /></span><span class="logo-chip sm"><img src=\"""" + LOGO_ARQ + """\" alt="Grupo Arqueo" /></span></div>
       <p class="credit">Base: Esri World Imagery · Dados: SICG / TAC LT 230kV</p>
     </aside>
   </div>
