@@ -18,6 +18,10 @@ css   = ler("css/style.css")
 msuf  = ler("data/ms_uf.js")
 dados = ler("data/sites.js")
 appjs = ler("js/app.js")
+try:
+    ltjs = ler("data/lt_230kv.js")
+except Exception:
+    ltjs = "window.LT_230KV = null;"
 LOGO_NEO = b64("img/logos/neoenergia.png")
 LOGO_ARQ = b64("img/logos/grupo-arqueo.png")
 LOGO_IPHAN = b64("img/logos/iphan.png")
@@ -102,6 +106,9 @@ html = """<!DOCTYPE html>
   </script>
   <script>
 """ + dados + """
+  </script>
+  <script>
+""" + ltjs + """
   </script>
   <script>
 """ + appjs + """

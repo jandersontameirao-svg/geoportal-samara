@@ -1,0 +1,17 @@
+{
+  "name": "Geoportal Arqueológico — Mato Grosso do Sul",
+  "short_name": "Geoportal MS",
+  "description": "Sítios arqueológicos de Mato Grosso do Sul — levantamento SICG / TAC LT 230 kV.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#191b16",
+  "theme_color": "#191b16",
+  "icons": [
+    { "src": "img/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
