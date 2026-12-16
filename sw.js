@@ -68,16 +68,38 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
-  // shell e demais: cache-first com atualização em segundo plano
-  e.respondWith(
-    caches.match(req).then(function (hit) {
-      var net = fetch(req).then(function (res) {
-        if (res && res.ok && (new URL(url).origin === self.location.origin)) {
-          caches.open(SHELL).then(function (c) { c.put(req, res.clone()); });
+  var sameOrigin = (new URL(url).origin === self.location.origin);
+
+  if (sameOrigin) {
+    // Arquivos próprios (HTML/CSS/JS/dados/ícones): network-first.
+    // Online sempre serve a versão fresca (sem dado velho após deploy);
+    // offline cai no cache. Atualiza o cache a cada acesso bem-sucedido.
+    e.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(SHELL).then(function (c) { c.put(req, copy); });
         }
         return res;
-      }).catch(function () { return hit; });
-      return hit || net;
+      }).catch(function () {
+        return caches.match(req).then(function (hit) {
+          return hit || caches.match("./index.html");
+        });
+      })
+    );
+    return;
+  }
+
+  // Libs de CDN (versionadas, imutáveis): cache-first.
+  e.respondWith(
+    caches.match(req).then(function (hit) {
+      return hit || fetch(req).then(function (res) {
+        if (res && (res.ok || res.type === "opaque")) {
+          var copy = res.clone();
+          caches.open(SHELL).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      });
     })
   );
 });
